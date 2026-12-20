@@ -1,0 +1,6 @@
+# BMS2 — Home Assistant baseline configuration
+# Keep this minimal: default_config loads the UI, frontend, recorder, etc.
+# The MQTT integration is added once through the UI (Settings -> Devices & Services)
+# pointing at host "mosquitto", port 1883.
+
+default_config:

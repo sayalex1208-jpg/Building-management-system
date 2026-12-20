@@ -1,0 +1,50 @@
+# BMS2 — Phase 1 simulation stack
+# Mosquitto (MQTT broker) + Node-RED (sensor/device simulation) + Home Assistant (dashboard)
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: bms-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # MQTT
+      - "9001:9001"   # MQTT over WebSockets
+    volumes:
+      - ./simulation/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./simulation/mosquitto/data:/mosquitto/data
+      - ./simulation/mosquitto/log:/mosquitto/log
+    networks:
+      - bms-net
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: bms-nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=Asia/Phnom_Penh
+    volumes:
+      - ./simulation/nodered/data:/data
+    depends_on:
+      - mosquitto
+    networks:
+      - bms-net
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: bms-homeassistant
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    environment:
+      - TZ=Asia/Phnom_Penh
+    volumes:
+      - ./simulation/homeassistant/config:/config
+    depends_on:
+      - mosquitto
+    networks:
+      - bms-net
+
+networks:
+  bms-net:
+    driver: bridge

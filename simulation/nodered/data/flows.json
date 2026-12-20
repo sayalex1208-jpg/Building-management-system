@@ -1,0 +1,163 @@
+[
+  {
+    "id": "bms-flow",
+    "type": "tab",
+    "label": "BMS Sim",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "bms-mqtt-broker",
+    "type": "mqtt-broker",
+    "name": "BMS Mosquitto",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "bms-nodered",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "n-discover-inject",
+    "type": "inject",
+    "name": "on start: publish discovery",
+    "props": [],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 200,
+    "y": 140,
+    "wires": [
+      [
+        "n-disc-temp",
+        "n-disc-switch"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-disc-temp",
+    "type": "function",
+    "name": "build temp discovery",
+    "func": "msg.topic = 'homeassistant/sensor/bms_room1_temp/config';\nmsg.qos = 1;\nmsg.retain = true;\nmsg.payload = JSON.stringify({\n  name: 'Room 1 Temperature',\n  unique_id: 'bms_room1_temp',\n  state_topic: 'bms/sim/room1/temperature',\n  unit_of_measurement: '\u00b0C',\n  device_class: 'temperature',\n  device: {\n    identifiers: ['bms_room1'],\n    name: 'Room 1 Simulator',\n    manufacturer: 'BMS2',\n    model: 'Node-RED Sim'\n  }\n});\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 460,
+    "y": 120,
+    "wires": [
+      [
+        "n-mqtt-out"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-disc-switch",
+    "type": "function",
+    "name": "build switch discovery",
+    "func": "msg.topic = 'homeassistant/switch/bms_room1_light/config';\nmsg.qos = 1;\nmsg.retain = true;\nmsg.payload = JSON.stringify({\n  name: 'Room 1 Light',\n  unique_id: 'bms_room1_light',\n  command_topic: 'bms/sim/room1/light/set',\n  state_topic: 'bms/sim/room1/light/state',\n  payload_on: 'ON',\n  payload_off: 'OFF',\n  device: {\n    identifiers: ['bms_room1'],\n    name: 'Room 1 Simulator',\n    manufacturer: 'BMS2',\n    model: 'Node-RED Sim'\n  }\n});\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 460,
+    "y": 180,
+    "wires": [
+      [
+        "n-mqtt-out"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-temp-tick",
+    "type": "inject",
+    "name": "every 5 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "3",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 280,
+    "wires": [
+      [
+        "n-make-temp"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-make-temp",
+    "type": "function",
+    "name": "simulate temperature",
+    "func": "msg.topic = 'bms/sim/room1/temperature';\nmsg.qos = 0;\nmsg.retain = true;\nmsg.payload = (22 + Math.random() * 4).toFixed(1);\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 420,
+    "y": 280,
+    "wires": [
+      [
+        "n-mqtt-out"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-light-in",
+    "type": "mqtt in",
+    "name": "light command",
+    "topic": "bms/sim/room1/light/set",
+    "qos": "1",
+    "datatype": "auto",
+    "broker": "bms-mqtt-broker",
+    "x": 170,
+    "y": 400,
+    "wires": [
+      [
+        "n-light-handler"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-light-handler",
+    "type": "function",
+    "name": "echo state",
+    "func": "var cmd = String(msg.payload).trim().toUpperCase();\nmsg.state = (cmd === 'ON' || cmd === '1' || cmd === 'TRUE') ? 'ON' : 'OFF';\nnode.status({ fill: 'green', shape: 'dot', text: msg.state });\nmsg.topic = 'bms/sim/room1/light/state';\nmsg.qos = 1;\nmsg.retain = true;\nmsg.payload = msg.state;\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 420,
+    "y": 400,
+    "wires": [
+      [
+        "n-mqtt-out"
+      ]
+    ],
+    "z": "bms-flow"
+  },
+  {
+    "id": "n-mqtt-out",
+    "type": "mqtt out",
+    "name": "publish MQTT",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "broker": "bms-mqtt-broker",
+    "x": 720,
+    "y": 260,
+    "wires": [],
+    "z": "bms-flow"
+  }
+]

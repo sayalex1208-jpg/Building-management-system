@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Simulation runtime data (containers recreate these)
+simulation/mosquitto/data/
+simulation/mosquitto/log/
+simulation/homeassistant/config/.storage/
+simulation/homeassistant/config/*.db*
+simulation/homeassistant/config/.cloud/
+simulation/homeassistant/config/tts/
+simulation/homeassistant/config/deps/
+simulation/nodered/data/.config.nodes.json*
+simulation/nodered/data/.flows.json.backup
+simulation/nodered/data/lib/
+simulation/nodered/data/node_modules/
+simulation/nodered/data/package.json
+simulation/nodered/data/package-lock.json
