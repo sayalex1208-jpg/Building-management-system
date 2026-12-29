@@ -22,6 +22,7 @@ simulation/mosquitto/log/
 simulation/homeassistant/config/.storage/
 simulation/homeassistant/config/*.db*
 simulation/homeassistant/config/.cloud/
+simulation/homeassistant/config/.cache/
 simulation/homeassistant/config/tts/
 simulation/homeassistant/config/deps/
 simulation/nodered/data/.config.nodes.json*
