@@ -51,7 +51,7 @@ Response format:
 ## 1. Database
 
 - [x] **1.1 Set up MySQL and the `users` table**
-- [ ] **1.2 Add test users** (Owner: )
+- [x] **1.2 Add test users** (Owner: )
   - Create `database/seed.sql` with one admin, one staff, and one viewer.
   - Generate new bcrypt hashes. The hashes in the old draft do not work.
   - Make the file safe to run more than once.
@@ -62,8 +62,11 @@ Response format:
 ## 2. Backend
 
 - [ ] **2.1 Create the Express server** (Owner: )
-  - Set up the project in `backend/` and read `PORT` from `.env`.
-  - Add CORS (allow `http://localhost:3000`), Helmet, rate limiting on login, and error handling.
+  - [x] Set up the project in `backend/` (`npm init`, install Express).
+  - [x] Create `backend/src/server.js` with `GET /api/health`.
+  - [x] Add the `npm run dev` script.
+  - [ ] Read `PORT` from `.env`.
+  - [ ] Add CORS (allow `http://localhost:3000`), Helmet, rate limiting on login, and error handling.
   - **Done when:** the server starts on port 5000 and an unknown route returns 404 in the error format.
 - [ ] **2.2 Connect to MySQL** (Owner: )
   - Use a connection pool with settings from `.env`.
