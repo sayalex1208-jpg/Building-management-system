@@ -1,12 +1,12 @@
-const express = require('express');
-const app = express();
+const { testConnection } = require('./db');
+const path = require('path');                                            
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env')});
+
+const app = require('./app');
 
 const PORT = process.env.PORT || 5000;
 
-app.get('/api/health', (req, res ) => {
-    res.json({ success: true, data: { status: 'ok'} });
+app.listen(PORT, () => {
+  console.log(`Building management running on port: ${PORT}`);
 });
 
-app.listen(PORT, ()=> {
-    console.log(`Building management running on port:${PORT}`);
-});
