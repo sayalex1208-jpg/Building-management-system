@@ -65,7 +65,7 @@ Response format:
   - [x] Set up the project in `backend/` (`npm init`, install Express).
   - [x] Create `backend/src/server.js` with `GET /api/health`.
   - [x] Add the `npm run dev` script.
-  - [ ] Read `PORT` from `.env`.
+  - [x] Read `PORT` from `.env`.
   - [ ] Add CORS (allow `http://localhost:3000`), Helmet, rate limiting on login, and error handling.
   - **Done when:** the server starts on port 5000 and an unknown route returns 404 in the error format.
 - [ ] **2.2 Connect to MySQL** (Owner: )
