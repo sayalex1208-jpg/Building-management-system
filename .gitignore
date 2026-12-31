@@ -31,3 +31,4 @@ simulation/nodered/data/lib/
 simulation/nodered/data/node_modules/
 simulation/nodered/data/package.json
 simulation/nodered/data/package-lock.json
+simulation/nodered/data/.config.runtime.json
